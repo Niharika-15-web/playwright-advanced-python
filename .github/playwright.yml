@@ -3,13 +3,18 @@ name: Playwright Automation Tests
 
 on:
   push:
-    branches: [master]
+    branches: [main]
   pull_request:
-    branches: [master]
+    branches: [main]
 
 jobs:
   test:
     runs-on: ubuntu-latest
+
+    env:
+      BASE_URL: https://www.saucedemo.com/
+      USERNAME: standard_user
+      PASSWORD: secret_sauce
 
     steps:
       - name: Checkout code
@@ -27,8 +32,11 @@ jobs:
 
       - name: Install Playwright browsers
         run: |
-          playwright install --with-deps chromium
+          python -m playwright install --with-deps chromium
+
+      - name: Create authentication directory
+        run: mkdir -p auth
 
       - name: Run Pytest
         run: |
-          pytest tests/ -v
+          python -m pytest tests/ -v

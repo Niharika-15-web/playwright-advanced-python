@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.env
+auth/auth.json
+allure-results/
+allure-report/
+videos/
+*.zip
+screenshot.png

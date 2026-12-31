@@ -1,0 +1,10 @@
+def test_valid_login(page):
+    page.goto("https://www.saucedemo.com/")
+
+    page.fill("#user-name", "standard_user")
+    page.fill("#password", "secret_sauce")
+    page.click("#login-button")
+
+    print("Current URL:", page.url)
+
+    assert "inventory.html" in page.url
